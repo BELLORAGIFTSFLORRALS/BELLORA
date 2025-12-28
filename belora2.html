@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellora Gifts & Florals Profile</title>
+    
+    <!-- Dancing Script (Cursive) for the Intro Page Only -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* --- Custom Vibrant Floral Color Scheme Variables --- */
+        :root {
+            --primary-rose: #E86380; /* Vibrant Rose - Main Accent */
+            --secondary-mint: #9FE2BF; /* Vibrant Mint Green - Secondary Accent */
+            --light-petal: #FDE4C9; /* Soft Peach/Cream - Lightest Accent */
+            --dark-text: #3C4048; /* Professional Charcoal/Slate - Main Text Contrast */
+            
+            /* Multi-color Vibrant Gradient for Full Background */
+            --bg-gradient: linear-gradient(135deg, #FDE4C9 0%, #E0BBE4 35%, #9FE2BF 70%, #90D3FF 100%);
+            
+            /* Light colors for hover background */
+            --hover-whatsapp: #f0fff0;
+            --hover-facebook: #eaf4ff;
+            --hover-tiktok: #fff0f5; 
+            
+            /* TikTok-like colors for the icon */
+            --tiktok-magenta: #FE2C55;
+            --tiktok-cyan: #25F4EE;
+            --tiktok-dark: #010101;
+        }
+
+        .full-view {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+            padding: 1rem; 
+        }
+
+        /* Reverted to the original Professional Serif for the whole site */
+        .elegant-text {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.1em;
+            text-shadow: 1px 1px 2px rgba(60, 64, 72, 0.1);
+            color: var(--dark-text);
+        }
+
+        /* Specific Cursive Font ONLY for the Intro Page */
+        .intro-cursive {
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Define the slow pulse animation */
+        @keyframes slow-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-slow-pulse {
+            animation: slow-pulse 2.5s infinite ease-in-out;
+        }
+        
+        /* --- Faded Logo Background for Intro Card (Page 2) --- */
+        .intro-card {
+            position: relative;
+            background: white; /* Default fallback */
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* White overlay to fade the background image and ensure text readability */
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Key for fading: 85% opacity white overlay */
+            background-color: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(2px); 
+            z-index: 0;
+            border-radius: 1.5rem; /* Match the card border radius */
+        }
+        /* Ensure all content within the card is above the overlay */
+        .intro-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        /* END Faded Logo Background */
+
+        /* --- Ripple Wave Effect --- */
+        @keyframes ripple-wave-animation {
+            0% {
+                transform: translate(-50%, -50%) scale(0.1);
+                opacity: 0.7;
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(15); /* Large expansion for wave effect */
+                opacity: 0;
+            }
+        }
+        
+        .ripple-effect {
+            position: absolute;
+            width: 50px; 
+            height: 50px;
+            pointer-events: none; 
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5); 
+            animation: ripple-wave-animation 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: 5;
+        }
+        
+        /* Button Style */
+        .social-link-btn {
+            position: relative; 
+            overflow: hidden; 
+            background-color: white;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            color: var(--dark-text);
+            border: 2px solid var(--secondary-mint); 
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .social-link-btn:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            text-shadow: none;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: var(--hover-whatsapp) !important;
+            border-color: #25D366 !important;
+            color: #25D366 !important;
+        }
+        .facebook-link:hover {
+            background-color: var(--hover-facebook) !important;
+            border-color: #1877F2 !important;
+            color: #1877F2 !important;
+        }
+        .tiktok-link:hover {
+            background-color: var(--hover-tiktok) !important; 
+            border-color: var(--tiktok-magenta) !important; 
+            color: var(--tiktok-dark) !important;
+        }
+        .instagram-link:hover {
+            background-color: var(--light-petal) !important;
+            border-color: var(--primary-rose) !important; 
+            color: var(--dark-text) !important;
+        }
+
+        #loader-wrapper {
+            background: linear-gradient(135deg, rgba(253, 228, 201, 0.95) 0%, rgba(224, 187, 228, 0.95) 35%, rgba(159, 226, 191, 0.95) 70%, rgba(144, 211, 255, 0.95) 100%);
+        }
+
+        #alert-message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            transform: translateX(100%);
+            opacity: 0;
+            max-width: 90%;
+            min-width: 250px;
+        }
+        #alert-message-box.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .social-icon {
+            fill: currentColor;
+            width: 1.75rem;
+            height: 1.75rem;
+            margin-right: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-icon-energy {
+            color: #25D366;
+            filter: drop-shadow(0 2px 4px rgba(37, 211, 102, 0.4));
+        }
+        .facebook-icon-energy {
+            color: #1877F2;
+            filter: drop-shadow(0 2px 4px rgba(24, 119, 242, 0.4));
+        }
+        
+        .instagram-icon { color: url(#instagramGradient); }
+
+        .tiktok-icon {
+            position: relative;
+            fill: var(--tiktok-dark); 
+            filter: 
+                drop-shadow(3px 0px 0 var(--tiktok-magenta)) 
+                drop-shadow(-3px -3px 0 var(--tiktok-cyan));
+        }
+        
+        .social-link-btn:hover .social-icon {
+            fill: currentColor;
+            filter: none !important;
+        }
+        
+        #instagramGradient stop:first-child { stop-color: #feda75; }
+        #instagramGradient stop:nth-child(2) { stop-color: #fa7e1e; }
+        #instagramGradient stop:nth-child(3) { stop-color: #d62976; }
+        #instagramGradient stop:nth-child(4) { stop-color: #962fbf; }
+        #instagramGradient stop:last-child { stop-color: #4f5bd5; }
+
+        .video-mock {
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+        .play-triangle {
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid var(--primary-rose); 
+            margin-left: 3px;
+        }
+        
+        /* New style for the primary action button on the introduction page */
+        .primary-action-btn {
+            background-color: var(--primary-rose);
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(232, 99, 128, 0.4);
+        }
+        .primary-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(232, 99, 128, 0.6);
+            background-color: #c94c69; /* Slightly darker on hover */
+        }
+
+        /* Style for the green star icon - Used ONLY in Middle Page */
+        .green-star-icon {
+            color: var(--secondary-mint); 
+            filter: drop-shadow(0 0 3px rgba(159, 226, 191, 0.6)); 
+        }
+
+        /* Style for the image upload button */
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary-mint);
+            color: var(--dark-text);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .upload-btn:hover {
+            background-color: #8ce1b0;
+        }
+        
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Instagram Gradient Definition -->
+    <svg width="0" height="0" style="position:absolute;z-index:-1;">
+        <defs>
+            <linearGradient id="instagramGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#feda75" />
+                <stop offset="25%" style="stop-color:#fa7e1e" />
+                <stop offset="50%" style="stop-color:#d62976" />
+                <stop offset="75%" style="stop-color:#962fbf" />
+                <stop offset="100%" style="stop-color:#4f5bd5" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Custom Alert Message Box -->
+    <div id="alert-message-box" class="hidden"></div>
+
+    <!-- Vibrant Loading Screen (STANDARD ELEGANT SERIF FONT) -->
+    <div id="loader-wrapper" class="fixed inset-0 flex flex-col items-center justify-center h-screen w-screen z-50 transition-opacity duration-700 opacity-100">
+        <div class="text-center flex flex-col items-center space-y-8">
+            <h1 class="elegant-text text-4xl md:text-6xl italic font-bold tracking-wider animate-slow-pulse" style="color: var(--dark-text);">
+                Bellora Gifts & Florals
+            </h1>
+            <!-- RESTORED QUOTE: "because every feeling deserves a forever" -->
+            <p class="elegant-text text-xl md:text-2xl opacity-80 text-center max-w-sm mx-auto" style="color: var(--dark-text);">
+                because every feeling deserves a forever
+            </p>
+            <div class="w-16 h-16 rounded-full border-4 border-t-4 border-gray-200 animate-spin" style="border-top-color: var(--primary-rose);"></div>
+        </div>
+    </div>
+
+    <!-- 1. INTRODUCTION CONTENT VIEW (CUSTOMIZED) -->
+    <div id="intro-content" class="full-view hidden opacity-0 flex items-center justify-center">
+        <!-- The background image will be set here by JavaScript after upload -->
+        <div class="max-w-md w-full p-6 md:p-8 rounded-3xl shadow-2xl intro-card border border-pink-100">
+            
+            <!-- Title in Intro Page: Readable Cursive Font -->
+            <h2 class="intro-cursive text-4xl font-bold mb-4 text-center" style="color: var(--primary-rose);">
+                The Art of the Everlasting Bloom
+            </h2>
+            
+            <hr class="border-t-2 mb-6" style="border-color: var(--secondary-mint);">
+
+            <!-- Introduction Text (Professional & Darker Visibility) -->
+            <div class="space-y-4 text-left mb-6 text-base font-medium" style="color: #2D3748;">
+                <p>
+                    At Bellora, we craft <strong>meticulously handmade, high-quality artificial flowers</strong> that bottle the transient beauty of nature into <strong>timeless keepsakes</strong>. We offer blooms that guarantee <strong>enduring joy</strong>, maintaining their vibrancy and elegance indefinitely.
+                </p>
+                <p class="font-semibold" style="color: var(--primary-rose);">
+                    Choose Bellora for a perfect, lasting expression that transcends the moment.
+                </p>
+            </div>
+
+            <!-- Vision and Mission Section (Green Star Icon) -->
+            <div class="space-y-4 mb-8 p-4 rounded-xl border" style="border-color: var(--light-petal); background-color: rgba(253, 228, 201, 0.2);">
+                
+                <!-- Our Mission: Green Star Icon -->
+                <div class="flex items-start" style="color: #2D3748;">
+                    <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 green-star-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <div>
+                        <h3 class="font-bold elegant-text text-lg" style="color: #1A202C;">Our Mission</h3>
+                        <p class="text-sm text-gray-800 font-medium">To craft unique, high-quality floral arrangements that offer sustainable elegance and everlasting sentiment to homes and loved ones.</p>
+                    </div>
+                </div>
+
+                <!-- Our Vision: Changed to Green Star Icon -->
+                <div class="flex items-start" style="color: #2D3748;">
+                    <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 green-star-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <div>
+                        <h3 class="font-bold elegant-text text-lg" style="color: #1A202C;">Our Vision</h3>
+                        <p class="text-sm text-gray-800 font-medium">To be the preferred artisan for gifts and florals, recognized for quality, personal touch, and the durability of our designs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Button (Updated Text) -->
+            <button onclick="window.showView('main-content')" class="primary-action-btn w-full flex items-center justify-center py-3 px-6 rounded-xl text-lg font-bold shadow-md">
+                Discover Our Socials and Start Shopping
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 2. MAIN CONTENT VIEW (STANDARD FONT AND LOGO) -->
+    <div id="main-content" class="full-view hidden opacity-0 flex items-center justify-center">
+        <div class="max-w-md w-full p-6 md:p-8 rounded-3xl shadow-2xl bg-white/90 backdrop-blur-sm border border-pink-100 text-center">
+            
+            <!-- Logo/Avatar: NOW A CIRCULAR IMAGE -->
+            <div class="mb-4">
+                <!-- IMPORTANT: Click listener removed. Use Ctrl+Shift+A key combo for Admin Mode. -->
+                <img 
+                    id="main-logo-image"
+                    src="logo.jpg" 
+                    alt="Bellora Gifts & Florals Logo" 
+                    class="w-48 h-48 mx-auto mb-4 object-cover rounded-full shadow-xl transition duration-300 hover:scale-105 cursor-pointer"
+                    style="border: 4px solid var(--secondary-mint);" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/192x192/E86380/FFFFFF?text=Logo';" 
+                />
+                
+                <h2 class="elegant-text text-3xl font-bold" style="color: var(--dark-text);">Bellora Gifts & Florals</h2>
+                <p class="text-gray-500 text-sm italic mb-4">
+                    Connect with us on all platforms!
+                </p>
+
+                <!-- NEW: Logo Upload Section - HIDDEN BY DEFAULT (Admin Setting) -->
+                <!-- Revealed via Ctrl+Shift+A key combination (Secret Path) -->
+                <div id="admin-upload-section" class="hidden flex flex-col items-center justify-center p-3 rounded-lg border border-dashed mb-6 transition-all duration-300" style="border-color: var(--primary-rose); background-color: rgba(232, 99, 128, 0.1);">
+                    <p class="text-xs font-semibold uppercase mb-2" style="color: var(--primary-rose);">
+                        Admin Logo Settings (Secret Path)
+                    </p>
+                    <label for="logo-upload" class="upload-btn cursor-pointer text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        Upload New Persistent Logo (.png/.jpg)
+                    </label>
+                    <input type="file" id="logo-upload" accept="image/png, image/jpeg" class="hidden" onchange="window.handleLocalImageUpload(event)">
+                    
+                    <button onclick="window.toggleAdminMode()" class="mt-3 text-xs text-gray-500 hover:text-gray-700 font-medium">Click to Disable Admin Mode</button>
+                </div>
+            </div>
+            
+            <!-- Social Links (Standard) -->
+            <div class="space-y-4 mt-6">
+                
+                <a href="https://wa.me/971528845944" target="_blank" class="social-link-btn whatsapp-link w-full flex items-center justify-center py-3 px-6 rounded-xl text-lg font-bold shadow-md" style="border-color: #25D366; color: #25D366;">
+                    <svg class="social-icon whatsapp-icon-energy" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.03 2C6.54 2 2.07 6.47 2.07 11.97C2.07 13.79 2.57 15.55 3.5 17.07L2 22L7.04 20.51C8.51 21.37 10.22 21.82 12.04 21.82C17.54 21.82 22.01 17.35 22.01 11.85C22.01 6.36 17.54 2 12.04 2ZM17.15 15.66C16.91 16.33 15.72 16.97 15.09 17.03C14.46 17.08 13.57 17.08 12.04 16.49C10.51 15.9 8.54 14.28 6.94 11.78C6.12 10.46 5.57 9.18 5.71 8.51C5.86 7.84 6.56 7.23 7.09 6.98C7.57 6.74 8.06 6.64 8.35 6.7C8.64 6.76 8.84 7.02 8.97 7.38C9.11 7.74 9.39 8.52 9.45 8.65C9.52 8.78 9.62 8.91 9.53 9.17C9.44 9.43 9.39 9.57 9.25 9.77C9.1 9.96 8.98 10.15 8.88 10.33C8.78 10.52 8.7 10.74 8.83 11C8.96 11.26 9.48 12.09 10.22 12.78C11.16 13.67 11.95 14.15 12.25 14.3C12.54 14.45 12.76 14.42 13.01 14.27C13.25 14.13 13.79 13.88 14.32 14.08C14.85 14.27 15.17 14.95 15.4 15.21C15.62 15.47 15.84 15.56 15.98 15.69C16.11 15.82 16.11 16.49 15.86 16.63C15.62 16.78 15.23 16.93 15.09 16.97C15.09 16.97 15.09 16.97 15.09 16.97Z"/>
+                    </svg>
+                    Order via WhatsApp
+                </a>
+
+                <a href="https://www.facebook.com/share/1B79RCczPa/?mibextid=wwXIfr" target="_blank" class="social-link-btn facebook-link w-full flex items-center justify-center py-3 px-6 rounded-xl text-lg font-bold shadow-md" style="border-color: #1877F2; color: #1877F2;">
+                    <svg class="social-icon facebook-icon-energy" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.675 0H1.325C0.593 0 0 0.593 0 1.325V22.675C0 23.407 0.593 24 1.325 24H12.44V14.7H9.283V11.025H12.44V8.45C12.44 5.286 14.314 3.528 17.156 3.528C18.006 3.528 18.805 3.65 19.535 3.75V7.125H17.766C16.273 7.125 16.035 7.85 16.035 8.9V11.025H19.467L18.918 14.7H16.035V24H22.675C23.407 24 24 23.407 24 22.675V1.325C24 0.593 23.407 0 22.675 0Z"/>
+                    </svg>
+                    Follow us on Facebook
+                </a>
+                
+                <!-- UPDATED TIKTOK URL -->
+                <a href="https://www.tiktok.com/@belloragiftsandflorals?_r=1&_t=ZS-928GGKcGYwK" target="_blank" class="social-link-btn tiktok-link w-full flex items-center justify-center py-3 px-6 rounded-xl text-lg font-bold shadow-md" style="border-color: var(--tiktok-dark); color: var(--tiktok-dark);">
+                    <svg class="social-icon tiktok-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.333 0C10.01 0 1.833 3.333 1.833 12.333V24h5.5V13.784c0-2.842 2.155-3.333 4.167-3.333c1.833 0 3.167 1.333 3.167 3.333V24h5.5V12.333C21.167 3.333 12.99 0 10.667 0h1.666z"/>
+                    </svg>
+                    Explore us on TikTok
+                </a>
+
+                <a href="https://www.instagram.com/bellora_gifts_and_florals?igsh=NDdyMmIzd3o2Yjhw&utm_source=qr" target="_blank" class="social-link-btn instagram-link w-full flex items-center justify-center py-3 px-6 rounded-xl text-lg font-bold shadow-md mt-6" style="border-color: var(--primary-rose); color: var(--dark-text);">
+                    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#instagramGradient)"/>
+                        <path d="M16 3h.01" fill="white"/>
+                        <circle cx="12" cy="12" r="4" fill="white"/>
+                    </svg> Follow us on Instagram
+                </a>
+
+                <button onclick="window.showView('video-content'); return false;" class="text-sm text-gray-400 hover:text-gray-600 transition duration-200 mt-4 mx-auto block">Watch our Featured Videos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. INSTAGRAM CONTENT VIEW -->
+    <div id="ig-content" class="full-view hidden opacity-0">
+        <div class="max-w-2xl mx-auto p-6 md:p-10 rounded-xl shadow-2xl bg-white/90 border border-pink-100 mt-8">
+            <button onclick="window.showView('main-content')" class="font-semibold mb-6 flex items-center transition duration-200" style="color: var(--primary-rose);">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Main Hub
+            </button>
+            
+            <!-- Logo in Instagram Content View - ROUNDED-FULL (Image kept here for consistency) -->
+            <div class="w-20 h-20 mx-auto mb-6">
+                <!-- LOCATION 3: Instagram page logo -->
+                <img id="ig-logo-image"
+                     src="https://source.unsplash.com/random/300x300/?flowers,bouquet" 
+                     alt="Bellora Gifts & Florals Logo" 
+                     class="w-full h-full object-cover rounded-full shadow-lg"
+                     style="border: 3px solid var(--primary-rose);" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/80x80/E86380/FFFFFF?text=Logo';" 
+                />
+            </div>
+            
+            <h1 class="text-3xl font-extrabold elegant-text mb-6" style="color: var(--dark-text);">
+                Our Latest Blooms (Instagram)
+            </h1>
+            <p class="text-gray-500 mb-6 text-sm">A preview of our featured arrangements and seasonal collections.</p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="aspect-square rounded-lg shadow-lg flex items-center justify-center font-bold text-sm border-4" style="background-color: var(--light-petal); color: var(--dark-text); border-color: var(--primary-rose);">Rose Bliss</div>
+                <div class="aspect-square rounded-lg shadow-lg flex items-center justify-center font-bold text-sm border-4" style="background-color: var(--light-petal); color: var(--dark-text); border-color: var(--primary-rose);">Spring Mix</div>
+                <div class="aspect-square rounded-lg shadow-lg flex items-center justify-center font-bold text-sm border-4" style="background-color: var(--light-petal); color: var(--dark-text); border-color: var(--primary-rose);">Vase Life</div>
+                <div class="aspect-square rounded-lg shadow-lg flex items-center justify-center font-bold text-sm border-4" style="background-color: var(--light-petal); color: var(--dark-text); border-color: var(--primary-rose);">Custom Order</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. VIDEO CONTENT VIEW -->
+    <div id="video-content" class="full-view hidden opacity-0">
+        <div class="max-w-2xl mx-auto p-6 md:p-10 rounded-xl shadow-2xl bg-white/90 border border-pink-100 mt-8">
+            <button onclick="window.showView('main-content')" class="font-semibold mb-6 flex items-center transition duration-200" style="color: var(--dark-text);">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Main Hub
+            </button>
+            
+            <!-- Logo in Video Content View - ROUNDED-FULL (Image kept here for consistency) -->
+            <div class="w-20 h-20 mx-auto mb-6">
+                <!-- LOCATION 4: Video page logo -->
+                <img id="video-logo-image"
+                     src="https://source.unsplash.com/random/300x300/?flowers,bouquet" 
+                     alt="Bellora Gifts & Florals Logo" 
+                     class="w-full h-full object-cover rounded-full shadow-lg"
+                     style="border: 3px solid var(--primary-rose);" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/80x80/E86380/FFFFFF?text=Logo';" 
+                />
+            </div>
+            
+            <h1 class="text-3xl font-extrabold elegant-text mb-6" style="color: var(--dark-text);">
+                Featured Videos
+            </h1>
+            <p class="text-gray-500 mb-6 text-sm">See our arrangements in action, live tours, and gift wrapping tutorials.</p>
+            <div class="space-y-6">
+                <div class="aspect-video video-mock">
+                    <div class="play-button" onclick="window.alertMessage('Playing: Wedding Bouquet Showcase', 'info')"><div class="play-triangle"></div></div>
+                    <span class="p-4">Video 1: Wedding Bouquet Showcase</span>
+                </div>
+                <div class="aspect-video video-mock">
+                    <div class="play-button" onclick="window.alertMessage('Playing: New Seasonal Arrangement', 'info')"><div class="play-triangle"></div></div>
+                    <span class="p-4">Video 2: New Seasonal Arrangement</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Firebase, View Management, Ripple Effect, and Image Handling -->
+    <script type="module">
+        // FIX: setLogLevel is imported from firebase-app.js
+        import { initializeApp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Log all debug messages for better insight into database operations
+        setLogLevel('Debug');
+
+        // --- GLOBAL STATE & CONFIGURATION ---
+        // Default logo URL in case Firebase fails or no logo has been uploaded yet
+        let uploadedLogoUrl = 'logo.jpg';
+        let db = null;
+        let auth = null;
+        let adminMode = false;
+        let isFirebaseAvailable = false; // NEW: Flag to check if Firebase is configured/available
+        
+        const ADMIN_PASSWORD = "bellora123"; 
+
+        const views = {
+            'loader-wrapper': document.getElementById('loader-wrapper'),
+            'intro-content': document.getElementById('intro-content'), 
+            'main-content': document.getElementById('main-content'),
+            'ig-content': document.getElementById('ig-content'),
+            'video-content': document.getElementById('video-content'),
+        };
+        const alertBox = document.getElementById('alert-message-box');
+        const adminUploadSection = document.getElementById('admin-upload-section');
+
+        // --- FIREBASE SETUP ---
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        const MAX_RETRIES = 5;
+        const INITIAL_BACKOFF_MS = 1000;
+
+        /**
+         * Retries a promise-returning function with exponential backoff.
+         * @param {Function} fn The function to retry.
+         * @param {number} retries The number of retries remaining.
+         */
+        async function retryWithBackoff(fn, retries = MAX_RETRIES) {
+            try {
+                return await fn();
+            } catch (error) {
+                if (retries === 0) {
+                    throw error;
+                }
+                const delay = INITIAL_BACKOFF_MS * Math.pow(2, MAX_RETRIES - retries) + Math.random() * 500;
+                await new Promise(resolve => setTimeout(resolve, delay));
+                return retryWithBackoff(fn, retries - 1);
+            }
+        }
+
+        async function setupFirebase() {
+            try {
+                // NEW GUARD: Check if the configuration object is effectively empty (local run detection)
+                const hasValidConfig = Object.keys(firebaseConfig).length > 0 && firebaseConfig.apiKey;
+                
+                if (!hasValidConfig) {
+                    console.warn("Firebase configuration missing. Running in local mode without persistence.");
+                    return false; // Skip Firebase setup
+                }
+
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Sign in logic
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                isFirebaseAvailable = true; // Set flag only on successful auth and initialization
+                listenForLogoUpdates();
+                
+                return true;
+
+            } catch (error) {
+                console.error("Firebase setup failed:", error);
+                // Do NOT show an alert here, just log the error. The app continues without persistence.
+                isFirebaseAvailable = false;
+                return false;
+            }
+        }
+        
+        // Firestore Path: Public application configuration (logo is global for the app)
+        const configPath = () => doc(db, 'artifacts', appId, 'public', 'data', 'app_config', 'logo_config');
+        
+        /**
+         * Sets up a real-time listener for the logo configuration document.
+         */
+        function listenForLogoUpdates() {
+            if (!isFirebaseAvailable || !db) return; // Guard against running when DB is not ready
+            
+            const configDocRef = configPath();
+
+            onSnapshot(configDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    const newLogoUrl = data.logoUrl;
+                    if (newLogoUrl && newLogoUrl !== uploadedLogoUrl) {
+                        uploadedLogoUrl = newLogoUrl;
+                        updateIntroCardBackground(uploadedLogoUrl);
+                        updateAllCircularLogos(uploadedLogoUrl);
+                        // Only show alert if in admin mode to not clutter user experience
+                        if (adminMode) {
+                            window.alertMessage('Logo updated successfully from the cloud.', 'info');
+                        }
+                    }
+                } else {
+                    // If document doesn't exist, ensure default logo is used.
+                    const defaultLogo = 'https://source.unsplash.com/random/300x300/?flowers,bouquet';
+                    if (uploadedLogoUrl !== defaultLogo) {
+                         uploadedLogoUrl = defaultLogo;
+                         updateIntroCardBackground(uploadedLogoUrl);
+                         updateAllCircularLogos(uploadedLogoUrl);
+                    }
+                }
+            }, (error) => {
+                console.error("Error listening to logo updates:", error);
+                // Only show a specific alert if we are sure Firebase was supposed to be available
+                if (isFirebaseAvailable) {
+                    window.alertMessage('Real-time updates failed. Check console for details.', 'error');
+                }
+            });
+        }
+        
+        /**
+         * Saves the new logo URL to the Firestore document.
+         * @param {string} url The Base64 image URL to save.
+         */
+        async function saveLogoUrl(url) {
+            // Guard against saving if Firebase is not available
+            if (!isFirebaseAvailable || !db) {
+                if (adminMode) {
+                    window.alertMessage('Logo upload accepted, but persistence is disabled (Database is unavailable).', 'error');
+                }
+                return false;
+            }
+            
+            if (!adminMode) {
+                window.alertMessage('Permission denied. Admin Mode required to upload logo.', 'error');
+                return false;
+            }
+
+            const configDocRef = configPath();
+            
+            try {
+                await retryWithBackoff(() => 
+                    setDoc(configDocRef, { 
+                        logoUrl: url, 
+                        lastUpdated: new Date().toISOString() 
+                    }, { merge: false })
+                );
+
+                // Update successful, the onSnapshot listener will handle the UI update
+                window.alertMessage('Logo successfully saved and updated persistently!', 'success');
+                return true;
+            } catch (e) {
+                console.error("Error saving logo document: ", e);
+                window.alertMessage('Failed to save logo to database after retries.', 'error');
+                return false;
+            }
+        }
+
+        // --- UI & CORE UTILITIES ---
+
+        // Custom Alert System
+        window.alertMessage = function(message, type = 'info', duration = 4000) {
+            const typeStyles = {
+                'success': 'bg-green-500 text-white',
+                'error': 'bg-red-500 text-white',
+                'info': 'bg-blue-500 text-white',
+                'warning': 'bg-yellow-500 text-white',
+            };
+            alertBox.className = typeStyles[type] + ' ' + 'rounded-lg';
+            alertBox.innerHTML = `<strong>${type.toUpperCase()}:</strong> ${message}`;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => alertBox.classList.add('show'), 10);
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+                setTimeout(() => alertBox.classList.add('hidden'), 300);
+            }, duration);
+        }
+
+        // Updates the background of the intro card (Page 2) with a faded effect
+        function updateIntroCardBackground(imageUrl) {
+            const introCard = document.querySelector('.intro-card');
+            if (introCard) {
+                introCard.style.backgroundImage = `url('${imageUrl}')`;
+            }
+        }
+
+        // Updates all circular logos with the new image
+        function updateAllCircularLogos(imageUrl) {
+            const logoIds = ['main-logo-image', 'ig-logo-image', 'video-logo-image'];
+            logoIds.forEach(id => {
+                const imgElement = document.getElementById(id);
+                if (imgElement) {
+                    imgElement.src = imageUrl;
+                }
+            });
+        }
+
+        // --- Local Image Upload Handler ---
+        window.handleLocalImageUpload = function(event) {
+            if (!adminMode) {
+                window.alertMessage('Admin privileges required to upload logo.', 'error');
+                return;
+            }
+
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                window.alertMessage('Please select a valid image file (PNG or JPG).', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result;
+                // If Firebase is unavailable, manually update the UI (local temporary change)
+                if (!isFirebaseAvailable) {
+                    uploadedLogoUrl = base64Data;
+                    updateIntroCardBackground(uploadedLogoUrl);
+                    updateAllCircularLogos(uploadedLogoUrl);
+                    window.alertMessage('Logo updated locally. Note: Persistence is disabled without Firebase config.', 'warning');
+                } else {
+                    // Save the new data to the database, which triggers the onSnapshot listener
+                    saveLogoUrl(base64Data);
+                }
+                
+                // Clear file input to allow re-uploading the same file if needed
+                event.target.value = '';
+            };
+            reader.onerror = function() {
+                window.alertMessage('Error reading file. Please try again.', 'error');
+                event.target.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // --- Admin Mode Toggle (New: Secret Key Combination) ---
+
+        /**
+         * Toggles Admin Mode on/off.
+         * Called by the secret key combination (Ctrl+Shift+A) or the "Disable" button.
+         */
+        window.toggleAdminMode = function() {
+            if (!adminMode) {
+                // Attempting to ENABLE admin mode
+                const password = prompt("ADMIN PATH: Enter password to enable logo upload features (Password is 'bellora123'):");
+                
+                if (password === ADMIN_PASSWORD) {
+                    adminMode = true; // Enable mode
+                    adminUploadSection.classList.remove('hidden'); 
+                    window.alertMessage('Admin Mode ENABLED. You can now upload a new logo.', 'warning');
+                    if (!isFirebaseAvailable) {
+                        window.alertMessage('Warning: Persistence is currently unavailable (no database connection). Uploaded logos will not be saved permanently.', 'warning', 8000);
+                    }
+                } else if (password !== null) {
+                     // null means cancel was pressed, don't show error for cancel
+                    window.alertMessage('Incorrect Password. Access Denied.', 'error');
+                    return;
+                }
+            } else {
+                // Attempting to DISABLE admin mode
+                adminMode = false;
+                adminUploadSection.classList.add('hidden');
+                window.alertMessage('Admin Mode DISABLED.', 'info');
+            }
+        }
+
+        // Global keydown listener for the secret combination
+        window.addEventListener('keydown', (e) => {
+            // Check for Ctrl + Shift + A (or Cmd + Shift + A on Mac)
+            // It only works if the Main Hub is currently visible to prevent accidental triggers.
+            if (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === 'A' && !views['main-content'].classList.contains('hidden')) {
+                e.preventDefault(); // Prevent default browser actions
+                window.toggleAdminMode();
+            }
+        });
+
+        // --- View Switching ---
+        window.showView = function(viewId) {
+            Object.keys(views).forEach(id => {
+                const view = views[id];
+                if (id !== 'loader-wrapper' && id !== viewId) {
+                    view.style.opacity = '0';
+                    setTimeout(() => view.classList.add('hidden'), 300);
+                }
+            });
+
+            const targetView = views[viewId];
+            if (targetView && targetView.id !== 'loader-wrapper') {
+                setTimeout(() => {
+                    targetView.classList.remove('hidden');
+                    void targetView.offsetWidth;
+                    targetView.style.opacity = '1';
+                }, 350);
+            }
+        }
+        
+        // FLOW: Loader -> Intro Page
+        function hideLoader() {
+            views['loader-wrapper'].style.opacity = '0';
+            setTimeout(() => {
+                views['loader-wrapper'].style.visibility = 'hidden';
+                views['loader-wrapper'].classList.add('hidden');
+                window.showView('intro-content'); 
+            }, 700);
+        }
+        
+        // --- Ripple Click Handler ---
+        function handleStarClick(e) {
+            // Do not generate ripple if click is inside the main content card
+            if (e.target.closest('.shadow-2xl')) return;
+
+            // Only generate ripple if one of the content views is visible
+            const isContentViewVisible = ['main-content', 'ig-content', 'video-content', 'intro-content'].some(id => !views[id].classList.contains('hidden'));
+            if (!isContentViewVisible) return;
+
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple-effect');
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            ripple.addEventListener('animationend', () => { ripple.remove(); });
+            setTimeout(() => { if(ripple.parentNode) ripple.remove(); }, 1300);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const minLoadTime = 1500;
+            
+            // 1. Initial logo update with default/placeholder
+            updateIntroCardBackground(uploadedLogoUrl);
+            updateAllCircularLogos(uploadedLogoUrl); 
+            
+            // 2. Setup Firebase and start listening for the logo (this is now guarded)
+            await setupFirebase();
+
+            // 3. Hide loader and show introduction page
+            setTimeout(hideLoader, minLoadTime); 
+            
+            // 4. Add global ripple effect on background clicks
+            document.body.addEventListener('click', handleStarClick);
+        });
+    </script>
+</body>
+</html>
